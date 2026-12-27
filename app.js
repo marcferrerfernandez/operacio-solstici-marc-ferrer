@@ -38,11 +38,64 @@ function carregarEstat() {
   // ordreActiu (ORDENACIONS), cerca (text), tornActiu (1, 2 o 3),
   // tema ("nit" o "clar"), enllestides (array), inventari (nombres >= 0
   // per a CLAUS_INVENTARI), historial (array) i notes (text).
+
+
+//leer de la memoria como texto, lo guardo en una variable y lo convierto a diccionario.  
+  const estatTexto = localStorage.getItem(CLAU_ESTAT); 
+  const estatObjeto = JSON.parse(estatTexto); 
+  
+  if (DISTRICTES.indexOf(estatObjeto.districteActiu) !== -1) {
+    estat.districteActiu = estatObjeto.districteActiu;
+  }
+
+  if (PRIORITATS.indexOf(estatObjeto.prioritatActiva) !== -1) {
+    estat.prioritatActiva = estatObjeto.prioritatActiva; 
+  }
+
+  if (typeof(estatObjeto.cerca) === "string") {
+    estat.cerca = estatObjeto.cerca;
+  }
+
+  if (ORDENACIONS.indexOf(estatObjeto.ordreActiu) !== -1) {
+    estat.ordreActiu = estatObjeto.ordreActiu; 
+  }
+
+  if (estatObjeto.tornActiu === 1 || estatObjeto.tornActiu === 2 || estatObjeto.tornActiu === 3) {
+    estat.tornActiu = estatObjeto.tornActiu; 
+  }
+
+  if (estatObjeto.tema === "nit" || estatObjeto.tema === "clar") {
+    estat.tema = estatObjeto.tema; 
+  }
+
+  if (Array.isArray(estatObjeto.enllestides)) {
+    estat.enllestides = estatObjeto.enllestides;
+  }
+
+  for (const clau of CLAUS_INVENTARI) {
+    if (estatObjeto.inventari[clau] >= 0) {
+      estat.inventari[clau] = estatObjeto.inventari[clau]; 
+    } 
+  }
+
+  if (Array.isArray(estatObjeto.historial)) {
+    estat.historial = estatObjeto.historial;
+  }
+
+  if (typeof(estatObjeto.notes) === "string") {
+    estat.notes = estatObjeto.notes; 
+  }
 }
 
 function desarEstat() {
   // TODO 1: Desa estat a localStorage amb CLAU_ESTAT i JSON.stringify.
+
+  //covierto el diccionario en texto y lo grabo en memoria.
+  const estatTexto = JSON.stringify(estat); 
+  localStorage.setItem(CLAU_ESTAT, estatTexto); 
+
 }
+
 
 function esEnllestida(id) {
   // TODO 7: Retorna true si l'id és a estat.enllestides. Pots fer servir indexOf.
